@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Site Blocker</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <img src="icons/icon32.png" alt="" width="22" height="22" />
+          <span>Site Blocker</span>
+        </div>
+        <button
+          id="open-options"
+          class="icon-btn"
+          type="button"
+          title="Настройки"
+          aria-label="Настройки"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="3.2" />
+            <path
+              d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.09a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.09a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.56 1Z"
+            />
+          </svg>
+        </button>
+      </header>
+
+      <section id="unavailable" class="card empty" hidden>
+        <p>На этой странице блокировка недоступна.</p>
+        <p class="muted">Откройте обычный сайт по http или https.</p>
+      </section>
+
+      <section id="site" class="card site-card" hidden>
+        <div class="site-head">
+          <img id="favicon" class="favicon" alt="" hidden />
+          <div class="site-info">
+            <div id="hostname" class="hostname"></div>
+            <div id="site-status" class="status"></div>
+          </div>
+        </div>
+        <button id="toggle" class="btn danger" type="button"></button>
+      </section>
+
+      <section class="card add-card">
+        <form id="add-form" novalidate>
+          <label class="label" for="add-input">Добавить сайт</label>
+          <div class="row">
+            <input
+              id="add-input"
+              class="input"
+              type="text"
+              placeholder="example.com"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button type="submit" class="btn secondary">Добавить</button>
+          </div>
+          <p id="add-error" class="error" hidden></p>
+        </form>
+      </section>
+
+      <footer class="footer">
+        <span id="count"></span>
+        <button id="open-options-2" class="link" type="button">Все настройки</button>
+      </footer>
+    </div>
+
+    <div id="toast" class="toast" hidden></div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

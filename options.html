@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Site Blocker — настройки</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="page-header">
+        <img class="logo" src="icons/icon48.png" alt="" width="48" height="48" />
+        <div>
+          <h1>Site Blocker</h1>
+          <p class="subtitle">Список сайтов, доступ к которым заблокирован в браузере</p>
+        </div>
+      </header>
+
+      <section class="card panel">
+        <form id="add-form" novalidate>
+          <label class="label" for="add-input">Добавить сайт</label>
+          <div class="field">
+            <input
+              id="add-input"
+              class="input"
+              type="text"
+              placeholder="example.com или https://example.com/page"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button type="submit" class="btn primary">Добавить</button>
+          </div>
+          <p id="add-error" class="error" hidden></p>
+          <p class="note">
+            Блокируется домен целиком, включая все поддомены. Префикс www отбрасывается
+            автоматически.
+          </p>
+        </form>
+      </section>
+
+      <section class="card panel">
+        <div class="toolbar">
+          <input
+            id="search"
+            class="input search"
+            type="search"
+            placeholder="Поиск по списку..."
+            autocomplete="off"
+          />
+          <span id="count" class="count">0 сайтов</span>
+        </div>
+
+        <ul id="site-list" class="list"></ul>
+        <div id="empty" class="empty-state" hidden></div>
+      </section>
+
+      <div class="footer-actions">
+        <button id="export" class="btn secondary" type="button">Экспорт</button>
+        <button id="import" class="btn secondary" type="button">Импорт</button>
+        <button id="clear" class="btn ghost danger-text" type="button">Очистить всё</button>
+      </div>
+
+      <input id="file" type="file" accept="application/json,.json" hidden />
+    </div>
+
+    <div id="toast" class="toast" hidden></div>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
